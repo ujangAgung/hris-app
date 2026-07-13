@@ -1,0 +1,1347 @@
+{
+  "info": {
+    "name": "acakan",
+    "description": null,
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "auth-service",
+      "item": [
+        {
+          "name": "crud",
+          "item": [
+            {
+              "name": "get users",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_auth}}/users",
+                  "protocol": "",
+                  "host": [
+                    "{{url_auth}}"
+                  ],
+                  "path": [
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "role",
+                      "value": "superadmin"
+                    },
+                    {
+                      "key": "branch_id",
+                      "value": "1"
+                    }
+                  ],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "disabled": false,
+                    "type": "default"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_auth}}/users",
+                  "protocol": "",
+                  "host": [
+                    "{{url_auth}}"
+                  ],
+                  "path": [
+                    "users"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Ujang\",\n  \"email\": \"ujang@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"karyawan\",\n  \"branch_id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "view user",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_auth}}/users/2",
+                  "protocol": "",
+                  "host": [
+                    "{{url_auth}}"
+                  ],
+                  "path": [
+                    "users",
+                    "2"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_auth}}/users/2/deactivate",
+                  "protocol": "",
+                  "host": [
+                    "{{url_auth}}"
+                  ],
+                  "path": [
+                    "users",
+                    "2",
+                    "deactivate"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "activate",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_auth}}/users/2/activate",
+                  "protocol": "",
+                  "host": [
+                    "{{url_auth}}"
+                  ],
+                  "path": [
+                    "users",
+                    "2",
+                    "activate"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url_auth}}/auth/me",
+              "protocol": "",
+              "host": [
+                "{{url_auth}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url_auth}}/auth/logout",
+              "protocol": "",
+              "host": [
+                "{{url_auth}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"P7GsWYLLWlNT5born7AHQZITiifcQuUcyRJqdUoJFFJb0gABtf0Ea3z2Mi4IszMd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url_auth}}/auth/login",
+              "protocol": "",
+              "host": [
+                "{{url_auth}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "refresh-token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url_auth}}/auth/refresh",
+              "protocol": "",
+              "host": [
+                "{{url_auth}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"RaCEOQcJpXno8ltMPWuMWY7QfEldoo6tyiKipdmWJZBjyWSU6ESVPMcaABRw2Olp\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "employee-service",
+      "item": [
+        {
+          "name": "branches",
+          "item": [
+            {
+              "name": "get branches",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/branches",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "branches"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "store branch",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/branches",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "branches"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Tanjungsari\",\n  \"code\": \"TJSR\",\n  \"parent_id\": 1,\n  \"address\": \"di tanjungsari pokonamah\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "show branch",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/branches/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "branches",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "update branch",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/branches/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "branches",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sumedang\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "delete branch",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/branches/7",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "branches",
+                    "7"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "employees",
+          "item": [
+            {
+              "name": "get employees",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "store employee",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama_lengkap\": \"ujang Semawardi\",\n  \"alamat\": \"tanjungsari\",\n  \"branch_id\": 1,\n  \"position_id\": 2,\n  \"tanggal_gabung\": \"2026-01-01\",\n  \"tanggal_mulai_kontrak\": \"2026-01-01\",\n  \"tanggal_akhir_kontrak\": \"2026-08-01\",\n  \"status\": \"aktif\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "show employee",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "delete employee",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "activate employee",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees/1/activate",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees",
+                    "1",
+                    "activate"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "akhir kontrak employee",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees/1/end-contract",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees",
+                    "1",
+                    "end-contract"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "org tree",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees/2/org-tree",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees",
+                    "2",
+                    "org-tree"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "kontrak 30 akhir",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/employees/contract-almost-up",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "employees",
+                    "contract-almost-up"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "positions",
+          "item": [
+            {
+              "name": "get positions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/positions",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "positions"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "store positions",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/positions",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "positions"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Staff IT deui\",\n  \"level\": 1,\n  \"division\": \"IT\",\n  \"branch_id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "show position",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/positions/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "positions",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "update position",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/positions/2",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "positions",
+                    "2"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Programmer Frontend\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "delete position",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hris}}/positions/3",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hris}}"
+                  ],
+                  "path": [
+                    "positions",
+                    "3"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "purchasing-service",
+      "item": [
+        {
+          "name": "vendors",
+          "item": [
+            {
+              "name": "get vendors",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/vendors",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "vendors"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "store vendor",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/vendors",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "vendors"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"supplier 1\",\n  \"code\": \"spp 1\",\n  \"contact_person\": \"ade ali\",\n  \"phone\": \"0890000000\",\n  \"address\": \"jalan jalan\",\n  \"payment_term_days\": 10\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "show vendor",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/vendors/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "vendors",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "update vendor",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/vendors/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "vendors",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"supplier1@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "delete vendor",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/vendors/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "vendors",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "history",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/vendors/1/purchase-history",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "vendors",
+                    "1",
+                    "purchase-history"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "items",
+          "item": [
+            {
+              "name": "get items",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/items",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "items"
+                  ],
+                  "query": [
+                    {
+                      "key": "is_active",
+                      "value": "1"
+                    }
+                  ],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "store item",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/items",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "items"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"brg-01\",\n  \"name\": \"barang 1\",\n  \"category\": \"barang\",\n  \"unit\": \"pcs\",\n  \"default_vendor_id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "show item",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/items/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "items",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "update item",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/items/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "items",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"barang 01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "delete item",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/items/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "items",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "purchase-orders",
+          "item": [
+            {
+              "name": "get po",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "store po",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"branch_id\": 1,\n  \"vendor_id\": 1,\n  \"items\": [\n    {\n      \"item_id\": 1,\n      \"quantity\": 10,\n      \"unit_price\": 200\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "show po",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "submit po",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders/2/submit",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders",
+                    "2",
+                    "submit"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "approve po",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders/1/approve",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders",
+                    "1",
+                    "approve"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "approve",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders/1/receive",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders",
+                    "1",
+                    "receive"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "cancel po",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders/1/cancel",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders",
+                    "1",
+                    "cancel"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "reject po",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url_hmr}}/purchase-orders/1/reject",
+                  "protocol": "",
+                  "host": [
+                    "{{url_hmr}}"
+                  ],
+                  "path": [
+                    "purchase-orders",
+                    "1",
+                    "reject"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rejection_reason\": \"test alur\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_auth",
+      "value": "http://localhost:6100/api",
+      "type": "default"
+    },
+    {
+      "key": "url_hris",
+      "value": "http://localhost:6101/api",
+      "type": "default"
+    },
+    {
+      "key": "url_hmr",
+      "value": "http://localhost:6102/api",
+      "type": "default"
+    }
+  ]
+}
