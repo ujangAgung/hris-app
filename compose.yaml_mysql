@@ -1,0 +1,41 @@
+services:
+  mysql-app1:
+    image: mysql:8.4
+    container_name: mysql-app1
+    restart: unless-stopped
+    ports:
+      - "8001:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_auth
+    volumes:
+      - mysql_app1:/var/lib/mysql
+
+  mysql-app2:
+    image: mysql:8.4
+    container_name: mysql-app2
+    restart: unless-stopped
+    ports:
+      - "8002:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_hrm
+    volumes:
+      - mysql_app2:/var/lib/mysql
+
+  mysql-app3:
+    image: mysql:8.4
+    container_name: mysql-app3
+    restart: unless-stopped
+    ports:
+      - "8003:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_purchasing
+    volumes:
+      - mysql_app3:/var/lib/mysql
+
+volumes:
+  mysql_app1:
+  mysql_app2:
+  mysql_app3:

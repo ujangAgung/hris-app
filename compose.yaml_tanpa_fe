@@ -1,0 +1,157 @@
+services:
+  # ===================== MYSQL (1 instance per service) =====================
+  mysql-app1:
+    image: mysql:8.4
+    container_name: mysql-app1
+    restart: unless-stopped
+    ports:
+      - "8001:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_auth
+    volumes:
+      - mysql_app1:/var/lib/mysql
+    networks:
+      - hris-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mysql-app2:
+    image: mysql:8.4
+    container_name: mysql-app2
+    restart: unless-stopped
+    ports:
+      - "8002:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_hrm
+    volumes:
+      - mysql_app2:/var/lib/mysql
+    networks:
+      - hris-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mysql-app3:
+    image: mysql:8.4
+    container_name: mysql-app3
+    restart: unless-stopped
+    ports:
+      - "8003:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_purchasing
+    volumes:
+      - mysql_app3:/var/lib/mysql
+    networks:
+      - hris-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ===================== AUTH SERVICE (-> mysql-app1 / db_auth) =====================
+  auth-app:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: auth-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./auth-service:/var/www
+    depends_on:
+      mysql-app1:
+        condition: service_healthy
+    networks:
+      - hris-net
+
+  auth-nginx:
+    image: nginx:alpine
+    container_name: auth-nginx
+    restart: unless-stopped
+    ports:
+      - "6100:80"
+    volumes:
+      - ./auth-service:/var/www
+      - ./auth-service/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - auth-app
+    networks:
+      - hris-net
+
+  # ===================== HRM SERVICE (-> mysql-app2 / db_hrm) =====================
+  employee-app:
+    build:
+      context: ./employee-service
+      dockerfile: Dockerfile
+    container_name: employee-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./employee-service:/var/www
+    depends_on:
+      mysql-app2:
+        condition: service_healthy
+    networks:
+      - hris-net
+
+  employee-nginx:
+    image: nginx:alpine
+    container_name: employee-nginx
+    restart: unless-stopped
+    ports:
+      - "6101:80"
+    volumes:
+      - ./employee-service:/var/www
+      - ./employee-service/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - employee-app
+    networks:
+      - hris-net
+
+  # ===================== PURCHASING SERVICE (-> mysql-app3 / db_purchasing) =====================
+  purchasing-app:
+    build:
+      context: ./purchasing-service
+      dockerfile: Dockerfile
+    container_name: purchasing-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./purchasing-service:/var/www
+    depends_on:
+      mysql-app3:
+        condition: service_healthy
+    networks:
+      - hris-net
+
+  purchasing-nginx:
+    image: nginx:alpine
+    container_name: purchasing-nginx
+    restart: unless-stopped
+    ports:
+      - "6102:80"
+    volumes:
+      - ./purchasing-service:/var/www
+      - ./purchasing-service/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - purchasing-app
+    networks:
+      - hris-net
+
+networks:
+  hris-net:
+    driver: bridge
+
+volumes:
+  mysql_app1:
+  mysql_app2:
+  mysql_app3:

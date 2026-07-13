@@ -1,0 +1,49 @@
+# ===================== Environment files (JANGAN pernah di-commit) =====================
+**/.env
+**/.env.backup
+**/.env.production
+
+# ===================== Laravel (auth-service, employee-service, purchasing-service) =====================
+**/vendor/
+**/node_modules/
+**/storage/*.key
+**/storage/app/*
+!**/storage/app/public
+!**/storage/app/.gitignore
+**/storage/framework/cache/*
+!**/storage/framework/cache/.gitignore
+**/storage/framework/sessions/*
+!**/storage/framework/sessions/.gitignore
+**/storage/framework/views/*
+!**/storage/framework/views/.gitignore
+**/storage/framework/testing/*
+!**/storage/framework/testing/.gitignore
+**/storage/logs/*
+!**/storage/logs/.gitignore
+**/bootstrap/cache/*
+!**/bootstrap/cache/.gitignore
+**/public/hot
+**/public/storage
+**/.phpunit.result.cache
+**/Homestead.json
+**/Homestead.yaml
+**/auth.json
+
+# ===================== Frontend (React + Vite) =====================
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+
+# ===================== IDE / OS =====================
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ===================== Docker =====================
+# Volume data MySQL tidak perlu masuk git (persist lewat named volume Docker,
+# bukan bind mount ke folder repo), tapi jaga-jaga kalau ada folder data lokal:
+mysql-data/
+**/mysql_app*/
